@@ -20,13 +20,15 @@ Source code:
 
 | Platform | URL | Notes |
 | :--- | :--- | :--- |
-| GitHub | <https://github.com/z3h-sd/id-photo/> | Main repository, Pages published from here |
+| GitHub | <https://github.com/z3h-sd/id-photo/> | Original repository, Pages published from here |
 | Gitee | <https://gitee.com/z3h/id-photo> | Mirror hosted in mainland China |
+| GitCode | <https://gitcode.com/z3h/id-photo> | Mirror (AtomGit, mainland China), auto-synced from GitHub |
 
 ```text
 git clone https://github.com/z3h-sd/id-photo.git
 # or
 git clone https://gitee.com/z3h/id-photo.git
+git clone https://gitcode.com/z3h/id-photo.git
 ```
 
 All photo processing happens in browser memory — **nothing is uploaded to any server**, and the page works offline.

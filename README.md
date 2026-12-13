@@ -20,13 +20,15 @@
 
 | 平台 | 地址 | 说明 |
 | :--- | :--- | :--- |
-| GitHub | <https://github.com/z3h-sd/id-photo/> | 主仓库，Pages 由此发布 |
+| GitHub | <https://github.com/z3h-sd/id-photo/> | 原仓库，Pages 由此发布 |
 | Gitee | <https://gitee.com/z3h/id-photo> | 国内镜像，访问更快 |
+| GitCode | <https://gitcode.com/z3h/id-photo> | 国内镜像（AtomGit），由 GitHub 自动同步 |
 
 ```text
 git clone https://github.com/z3h-sd/id-photo.git
 # 或
 git clone https://gitee.com/z3h/id-photo.git
+git clone https://gitcode.com/z3h/id-photo.git
 ```
 
 网页版全程在浏览器内存里处理照片，**不上传任何服务器**，断网也能用。
