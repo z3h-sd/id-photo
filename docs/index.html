@@ -2107,14 +2107,29 @@ var at=Object.defineProperty,lt=Object.defineProperties;var ct=Object.getOwnProp
       }
     })();
   </script>
-<script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?4cf0e81e6016367646626b8cf66fa08a";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
+	<script>
+	  // 1. 初始化 _hmt 队列（必须保留，保证页面里 _hmt.push 调用不报错）
+	  var _hmt = _hmt || [];
+	
+	  // 2. 域名 → 百度统计ID 映射表
+	  var idMap = {
+	    '37m80l5ebqrym04vx36.traesite.cn': 'ae67f3519d147aa4e28ae5fc60d40488',
+	    '37la2w7s5yld4tz0nru.traesite.cn': '03f591eb5f32f5c0ecb82887b2b0cb1e',
+	    'z3h-sd.github.io':                '4cf0e81e6016367646626b8cf66fa08a'
+	  };
+	
+	  // 3. 根据当前域名取对应 ID
+	  var siteId = idMap[window.location.hostname];
+	
+	  // 4. 匹配到才加载百度统计脚本
+	  if (siteId) {
+	    (function() {
+	      var hm = document.createElement("script");
+	      hm.src = "https://hm.baidu.com/hm.js?" + siteId;
+	      var s = document.getElementsByTagName("script")[0];
+	      s.parentNode.insertBefore(hm, s);
+	    })();
+	  }
+	</script>
 </body>
 </html>
