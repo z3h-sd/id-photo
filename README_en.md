@@ -1,4 +1,4 @@
-# ID Photo Sheet Layout (id_photo)
+# ID Photo Sheet Layout (id-photo)
 
 [中文](README.md) | **English**
 
@@ -12,7 +12,7 @@ Two ways to use it: the **web app** (a single file that runs offline, just drag 
 
 | Entry | URL | Notes |
 | :--- | :--- | :--- |
-| GitHub Pages | <https://z3h-sd.github.io/id_photo/> | Published from `docs/index.html` in this repo |
+| GitHub Pages | <https://z3h-sd.github.io/id-photo/> | Published from `docs/index.html` in this repo |
 | Trae mirror | <https://37la2w7s5yld4tz0nru.traesite.cn/> | Same page, separate host |
 | Author's blog | <https://blog.csdn.net/z3h> | Release notes and usage tips (Chinese) |
 
@@ -20,13 +20,13 @@ Source code:
 
 | Platform | URL | Notes |
 | :--- | :--- | :--- |
-| GitHub | <https://github.com/z3h-sd/id_photo/> | Main repository, Pages published from here |
-| Gitee | <https://gitee.com/z3h/id_photo> | Mirror hosted in mainland China |
+| GitHub | <https://github.com/z3h-sd/id-photo/> | Main repository, Pages published from here |
+| Gitee | <https://gitee.com/z3h/id-photo> | Mirror hosted in mainland China |
 
 ```text
-git clone https://github.com/z3h-sd/id_photo.git
+git clone https://github.com/z3h-sd/id-photo.git
 # or
-git clone https://gitee.com/z3h/id_photo.git
+git clone https://gitee.com/z3h/id-photo.git
 ```
 
 All photo processing happens in browser memory — **nothing is uploaded to any server**, and the page works offline.
@@ -143,4 +143,4 @@ Constraint: mixed layouts require both the 1-inch and the 2-inch crop; `full_1` 
 
 ## License
 
-MIT License, see [LICENSE](LICENSE). Questions and suggestions: open an issue on [GitHub Issues](https://github.com/z3h-sd/id_photo/issues), or leave a comment on the blog at <https://blog.csdn.net/z3h> (Chinese).
+MIT License, see [LICENSE](LICENSE). Questions and suggestions: open an issue on [GitHub Issues](https://github.com/z3h-sd/id-photo/issues), or leave a comment on the blog at <https://blog.csdn.net/z3h> (Chinese).

@@ -9106,6 +9106,10 @@
     this._holdInterval = null;
     this._holdAction = null;
     this._stepPointerActive = false;
+    // 双指缩放：按下中的指针表（pointerId -> 舞台内坐标）与手势状态。
+    // 鼠标只有一个指针，size 永远到不了 2，不进入该分支，桌面行为不变。
+    this._ptrs = new Map();
+    this._pinch = null;
     this._suppressClickFor = null;
     this._lastStepAction = null;
     this._onWindowResize = this._handleResize.bind(this);
@@ -9157,6 +9161,8 @@
 
     crop.addEventListener('pointerdown', function (e) {
       if (!self.state.img) return;
+      // 第二根手指落下时是双指缩放：不再启动裁剪框拖动（stage 的捕获阶段已先登记该指针）
+      if (self._ptrs && self._ptrs.size > 1) return;
       var dir = e.target && e.target.dataset ? e.target.dataset.dir : '';
       crop.setPointerCapture(e.pointerId);
       self.state.drag = {
@@ -9202,6 +9208,7 @@
 
     stage.addEventListener('pointerdown', function (e) {
       if (!self.state.img) return;
+      if (self._pinch) return;
       if (e.target && e.target.closest && e.target.closest('.v6-ic__crop')) return;
       self.state.pan = { startX: e.clientX, startY: e.clientY, ox: self.state.tx, oy: self.state.ty };
       stage.setPointerCapture(e.pointerId);
@@ -9223,6 +9230,96 @@
       var rect = stage.getBoundingClientRect();
       self._zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.08 : 1 / 1.08);
     }, { passive: false });
+
+    // ---- 双指缩放（触屏）----
+    // 指针统一在 stage 的捕获阶段登记：裁剪框的 pointerdown 会 stopPropagation，
+    // 冒泡阶段收不到「落在框内」的第二根手指，双指手势就永远拼不齐。
+    var stagePoint = function (e) {
+      var rect = stage.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    };
+    var pairOf = function () {
+      var it = self._ptrs.values();
+      var a = it.next().value;
+      var b = it.next().value;
+      return [a, b];
+    };
+    stage.addEventListener('pointerdown', function (e) {
+      if (!self.state.img) return;
+      self._ptrs.set(e.pointerId, stagePoint(e));
+      if (self._ptrs.size !== 2) return;
+      var p = pairOf();
+      // 两指落下即接管：结束正在进行的单指平移与裁剪框拖动，避免两个手势抢同一个指针
+      self.state.pan = null;
+      self.state.drag = null;
+      self._pinch = {
+        dist: Math.max(1, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)),
+        scale: self.state.scale,
+        midX: (p[0].x + p[1].x) / 2,
+        midY: (p[0].y + p[1].y) / 2,
+        // 双指连线与屏幕水平方向的夹角（屏幕坐标 y 向下，与 ctx.rotate 同向）
+        ang: Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x)
+      };
+    }, true);
+    stage.addEventListener('pointermove', function (e) {
+      if (!self._ptrs.has(e.pointerId)) return;
+      self._ptrs.set(e.pointerId, stagePoint(e));
+      var pinch = self._pinch;
+      if (!pinch || self._ptrs.size < 2) return;
+      var p = pairOf();
+      var dist = Math.max(1, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y));
+      var midX = (p[0].x + p[1].x) / 2;
+      var midY = (p[0].y + p[1].y) / 2;
+      var ang = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x);
+      // 先按两指中点缩放到目标倍率（缩放围绕中点，视觉上不跑位），
+      // 再补上中点自身的位移，手指一边张开一边移动时画面跟着走。
+      self._setScaleAt(pinch.scale * (dist / pinch.dist), midX, midY);
+      // 双指扭转：绕两指中点旋转，并反算平移量把「中点下的那个画面像素」钉在原地，
+      // 否则旋转中心落在图片中心上，手指下的画面会明显甩出去。
+      var dAng = ang - pinch.ang;
+      while (dAng > Math.PI) dAng -= Math.PI * 2;
+      while (dAng < -Math.PI) dAng += Math.PI * 2;
+      if (Math.abs(dAng) > 1e-4) {
+        var size = self._stageSize();
+        var cx = size.w / 2 + self.state.tx;
+        var cy = size.h / 2 + self.state.ty;
+        var vx = midX - cx;
+        var vy = midY - cy;
+        var cos = Math.cos(dAng);
+        var sin = Math.sin(dAng);
+        self.state.rot += dAng * 180 / Math.PI;
+        self.state.tx = midX - (vx * cos - vy * sin) - size.w / 2;
+        self.state.ty = midY - (vx * sin + vy * cos) - size.h / 2;
+        self._syncRotText();
+      }
+      pinch.ang = ang;
+      self.state.tx += midX - pinch.midX;
+      self.state.ty += midY - pinch.midY;
+      pinch.midX = midX;
+      pinch.midY = midY;
+      // 倍率不变、只有中点移动时 _setScaleAt 会提前返回，这里补一次重绘
+      self._refresh();
+    }, true);
+    var endPointer = function (e) {
+      if (!self._ptrs.has(e.pointerId)) return;
+      self._ptrs.delete(e.pointerId);
+      if (self._ptrs.size < 2) {
+        // 手势结束把角度收敛到整度：与 ±1° 按钮同一精度，
+        // 免得松手后停在 3.7° 这种无法复现的歪头角度。
+        if (self._pinch) {
+          var snapped = Math.round(self.state.rot);
+          if (snapped !== self.state.rot) {
+            self.state.rot = snapped;
+            self._syncRotText();
+            self._refresh();
+          }
+        }
+        self._pinch = null;
+      }
+      if (!self._ptrs.size) stage.style.cursor = 'grab';
+    };
+    stage.addEventListener('pointerup', endPointer, true);
+    stage.addEventListener('pointercancel', endPointer, true);
 
     if (this.ratioWrap) {
       this.ratioWrap.addEventListener('click', function (e) {
@@ -9427,6 +9524,9 @@
     this.state.ty = 0;
     this.state.flipH = false;
     this.state.flipV = false;
+    // 复位时清掉残留的触屏指针，避免上一次手势没收到 pointerup 把后续双指缩放/拖动卡住
+    if (this._ptrs) this._ptrs.clear();
+    this._pinch = null;
     this._syncZoomText();
     this._syncRotText();
   };

@@ -1,4 +1,4 @@
-# 证件照相纸排版（id_photo）
+# 证件照相纸排版（id-photo）
 
 **中文** | [English](README_en.md)
 
@@ -12,7 +12,7 @@
 
 | 入口 | 地址 | 说明 |
 | :--- | :--- | :--- |
-| GitHub Pages | <https://z3h-sd.github.io/id_photo/> | 本仓库 `docs/index.html` 发布 |
+| GitHub Pages | <https://z3h-sd.github.io/id-photo/> | 本仓库 `docs/index.html` 发布 |
 | Trae 托管镜像 | <https://37la2w7s5yld4tz0nru.traesite.cn/> | 同一份页面 |
 | 作者博客 | <https://blog.csdn.net/z3h> | 版本更新与使用说明 |
 
@@ -20,13 +20,13 @@
 
 | 平台 | 地址 | 说明 |
 | :--- | :--- | :--- |
-| GitHub | <https://github.com/z3h-sd/id_photo/> | 主仓库，Pages 由此发布 |
-| Gitee | <https://gitee.com/z3h/id_photo> | 国内镜像，访问更快 |
+| GitHub | <https://github.com/z3h-sd/id-photo/> | 主仓库，Pages 由此发布 |
+| Gitee | <https://gitee.com/z3h/id-photo> | 国内镜像，访问更快 |
 
 ```text
-git clone https://github.com/z3h-sd/id_photo.git
+git clone https://github.com/z3h-sd/id-photo.git
 # 或
-git clone https://gitee.com/z3h/id_photo.git
+git clone https://gitee.com/z3h/id-photo.git
 ```
 
 网页版全程在浏览器内存里处理照片，**不上传任何服务器**，断网也能用。
@@ -144,4 +144,4 @@ python id_photo.py --export-layout-preview
 
 ## 许可
 
-MIT License，见 [LICENSE](LICENSE)。问题与建议可在 [GitHub Issues](https://github.com/z3h-sd/id_photo/issues) 提，或到博客 <https://blog.csdn.net/z3h> 留言。
+MIT License，见 [LICENSE](LICENSE)。问题与建议可在 [GitHub Issues](https://github.com/z3h-sd/id-photo/issues) 提，或到博客 <https://blog.csdn.net/z3h> 留言。
