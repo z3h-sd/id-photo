@@ -3,55 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>证件照排版 · 隐私政策</title>
+<title>一版十照 · 隐私政策 / Privacy Policy</title>
 <style>
   :root { color-scheme: light dark; }
-  body { max-width: 780px; margin: 40px auto; padding: 0 20px 60px; font: 16px/1.75 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2328; }
-  h1 { font-size: 26px; margin-bottom: 4px; }
-  h2 { font-size: 19px; margin-top: 32px; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { max-width: 780px; margin: 0 auto; padding: 68px 20px 60px; font: 16px/1.75 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2328; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: #6a737d; font-size: 14px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin-top: 30px; }
+  @media (max-width: 520px) {
+    body { padding: 62px 16px 48px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 17px; }
+  }
   .meta { color: #6a737d; font-size: 14px; }
   ul { padding-left: 22px; }
   code { background: #f2f3f5; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
-  @media (prefers-color-scheme: dark) { body { background: #16181c; color: #e6e6e6; } code { background: #24262b; } }
+  .back { position: fixed; top: 12px; left: 12px; padding: 8px 14px; border-radius: 8px; background: #2563eb; color: #fff; text-decoration: none; font-size: 14px; }
+  .revoke { display: block; margin: 40px 0 0; padding: 10px 16px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #374151; font: inherit; font-size: 15px; }
+  .langswitch { position: fixed; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 10; }
+  .langswitch button { padding: 6px 12px; font: inherit; font-size: 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #374151; cursor: pointer; }
+  .langswitch button.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+  [hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #16181c; color: #e6e6e6; }
+    code { background: #24262b; }
+    .revoke, .langswitch button { background: #24262b; color: #e6e6e6; border-color: #3a3d44; }
+    .langswitch button.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+  }
 </style>
 </head>
 <body>
-<h1>证件照排版 · 隐私政策</h1>
-<p class="meta">生效日期：2026 年 12 月 17 日 ｜ 适用版本：1.0 及以后</p>
 
-<p>「证件照排版」（以下简称"本应用"）是一款在手机本地完成证件照裁剪与相纸排版的工具。本政策说明本应用如何处理你的信息。</p>
+<div class="langswitch">
+  <button type="button" data-lang="zh" class="on">中文</button>
+  <button type="button" data-lang="en">EN</button>
+</div>
 
-<h2>一、我们不收集任何个人信息</h2>
-<ul>
-  <li>本应用无需注册、无需登录，不收集姓名、手机号、邮箱、身份证号等任何身份信息。</li>
-  <li>不申请设备标识符（IMEI、OAID、Android ID）、位置、通讯录、短信、通话记录、日历等权限。</li>
-  <li>不集成第三方统计、广告、推送、崩溃上报等 SDK，不含任何埋点。</li>
-</ul>
+<!-- ===== 中文 ===== -->
+<div class="lang-zh">
+  <h1>一版十照 · 隐私政策</h1>
+  <p class="meta">生效日期：2026 年 12 月 19 日 ｜ 适用版本：1.1 及以后</p>
 
-<h2>二、照片如何被处理</h2>
-<ul>
-  <li>你选择的照片仅在设备内存中解码、裁剪、换底色、排版并生成导出图片。</li>
-  <li>照片不会上传到任何服务器，本应用也不具备上传能力（无网络请求）。</li>
-  <li>关闭页面或退出应用后，内存中的照片数据即被释放；导出结果仅保存在你主动选择的本地位置。</li>
-</ul>
+  <h2>开发者信息</h2>
+  <ul>
+    <li>应用名称：一版十照</li>
+    <li>开发者：赵洪辉（个人开发者）</li>
+    <li>联系邮箱：<a href="mailto:z3h@163.com">z3h@163.com</a></li>
+    <li>问题反馈：<a href="https://github.com/z3h-sd/id-photo/issues">github.com/z3h-sd/id-photo/issues</a></li>
+  </ul>
 
-<h2>三、权限说明</h2>
-<ul>
-  <li>相机 / 相册：仅在你主动点击「选择照片」时，通过系统相机或系统相册选择器获取你指定的那一张照片，由系统组件完成，本应用不获得相册的读取权限。</li>
-  <li>剪贴板：仅在你主动粘贴图片（Ctrl+V）时读取剪贴板中的图片内容。</li>
-  <li>本应用不申请网络权限以外的其他敏感权限，实际运行时不产生网络通信。</li>
-</ul>
+  <p>「一版十照」（以下简称"本应用"）是一款在手机本地完成证件照裁剪与相纸排版的工具。本政策说明本应用如何处理你的信息。</p>
 
-<h2>四、第三方服务</h2>
-<p>本应用不接入任何第三方服务。界面中出现的「赞助支持」二维码为可选的个人赞赏入口，只有你主动使用相机或对应 App 扫码时才会发生支付行为，本应用不读取、不记录任何支付信息。</p>
+  <h2>一、我们不收集任何个人信息</h2>
+  <ul>
+    <li>本应用无需注册、无需登录，不收集姓名、手机号、邮箱、身份证号等任何身份信息。</li>
+    <li>不申请设备标识符（IMEI、OAID、Android ID）、位置、通讯录、短信、通话记录、日历等权限。</li>
+    <li>不集成第三方统计、广告、推送、崩溃上报等 SDK，不含任何埋点。</li>
+  </ul>
 
-<h2>五、未成年人保护</h2>
-<p>本应用不收集任何用户信息，未成年人可在监护人指导下使用。</p>
+  <h2>二、照片如何被处理</h2>
+  <ul>
+    <li>你选择的照片仅在设备内存中解码、裁剪、换底色、排版并生成导出图片。</li>
+    <li>照片不会上传到任何服务器，本应用也不具备上传能力（运行时不发起网络请求）。</li>
+    <li>关闭页面或退出应用后，内存中的照片数据即被释放；导出结果仅保存在你主动选择的本地位置。</li>
+  </ul>
 
-<h2>六、政策更新</h2>
-<p>如本政策发生变更，我们会在本页面更新并修改生效日期；涉及重大变更时会在应用内提示。</p>
+  <h2>三、权限说明</h2>
+  <ul>
+    <li>相机 / 相册：仅在你主动点击「选择照片」时，通过系统相机或系统相册选择器获取你指定的那一张照片，由系统组件完成，本应用不获得相册的读取权限。</li>
+    <li>剪贴板：仅在你主动粘贴图片时读取剪贴板中的图片内容。</li>
+    <li>网络权限：仅由应用框架声明用于加载本地页面，实际运行时不产生网络通信。</li>
+  </ul>
 
-<h2>七、联系我们</h2>
-<p>如对本政策有疑问，可通过项目主页反馈：<a href="https://github.com/z3h-sd/id-photo/issues">github.com/z3h-sd/id-photo/issues</a></p>
+  <h2>四、第三方服务</h2>
+  <p>本应用不接入任何第三方服务。界面中出现的「赞助支持」二维码为可选的个人赞赏入口，只有你主动使用相机或对应 App 扫码时才会发生支付行为，本应用不读取、不记录任何支付信息。</p>
+
+  <h2>五、你的权利：撤回同意与删除</h2>
+  <ul>
+    <li>本应用仅在首次启动时征求你对本政策的同意，不会默认勾选。</li>
+    <li>进入应用后，点击页面左下角「隐私」可重新查看本政策，并点「撤回同意并清除记录」清除已保存的同意记录；清除后应用回到未同意状态。</li>
+    <li>由于本应用不收集、不存储任何个人信息与照片，因此不存在需要删除的服务器端数据；如需删除导出到相册或文件的图片，请在你的相册或文件管理器中删除。</li>
+    <li>如需行使查阅、复制、更正或删除等个人信息主体权利，可通过上方邮箱联系我们。</li>
+  </ul>
+
+  <h2>六、未成年人保护</h2>
+  <p>本应用不收集任何用户信息，未成年人可在监护人指导下使用。</p>
+
+  <h2>七、政策更新</h2>
+  <p>如本政策发生变更，我们会在本页面更新并修改生效日期；涉及重大变更时会在应用内提示。</p>
+
+  <h2>八、联系我们与投诉</h2>
+  <p>如对本政策有疑问、意见或投诉，可通过 <a href="mailto:z3h@163.com">z3h@163.com</a> 联系我们，我们承诺在 15 个工作日内答复并处理。</p>
+</div>
+
+<!-- ===== English ===== -->
+<div class="lang-en" hidden>
+  <h1>Privacy Policy</h1>
+  <p class="sub">One Sheet, Ten Photos (一版十照)</p>
+  <p class="meta">Effective date: December 19, 2026 | Applies to version 1.1 and later</p>
+
+  <h2>Developer information</h2>
+  <ul>
+    <li>App name: 一版十照 (One Sheet, Ten Photos)</li>
+    <li>Developer: Zhao Honghui (individual developer)</li>
+    <li>Contact: <a href="mailto:z3h@163.com">z3h@163.com</a></li>
+    <li>Feedback: <a href="https://github.com/z3h-sd/id-photo/issues">github.com/z3h-sd/id-photo/issues</a></li>
+  </ul>
+
+  <p>One Sheet, Ten Photos ("the App") is a tool that crops ID photos and lays them out on photo paper entirely on your phone. This policy explains how the App handles your information.</p>
+
+  <h2>1. We do not collect any personal information</h2>
+  <ul>
+    <li>The App requires no registration and no sign-in. We do not collect names, phone numbers, email addresses, ID numbers or any other identifying information.</li>
+    <li>We do not request device identifiers (IMEI, OAID, Android ID), location, contacts, SMS, call logs or calendar permissions.</li>
+    <li>No third-party analytics, advertising, push-notification or crash-reporting SDKs are integrated, and there is no tracking code of any kind.</li>
+  </ul>
+
+  <h2>2. How your photos are processed</h2>
+  <ul>
+    <li>Photos you select are decoded, cropped, background-replaced, laid out and exported in device memory only.</li>
+    <li>Photos are never uploaded to any server. The App has no upload capability and makes no network requests at runtime.</li>
+    <li>Photo data in memory is released when you close the page or exit the App. Exported images are saved only to the local location you choose.</li>
+  </ul>
+
+  <h2>3. Permissions</h2>
+  <ul>
+    <li>Camera / Photos: only when you tap "Select photo", the system camera or the system photo picker returns the single photo you choose. This is handled by system components, and the App does not gain access to your photo library.</li>
+    <li>Clipboard: the clipboard is read only when you actively paste an image.</li>
+    <li>Network: declared by the app framework to load local pages; no network traffic occurs at runtime.</li>
+  </ul>
+
+  <h2>4. Third-party services</h2>
+  <p>The App integrates no third-party services. The optional "sponsor" QR code is a personal tip channel; a payment happens only if you scan it yourself with a camera or another app. The App never reads or records any payment information.</p>
+
+  <h2>5. Your rights: withdrawing consent and deletion</h2>
+  <ul>
+    <li>Consent is requested only on first launch and is never pre-checked.</li>
+    <li>Inside the App, tap "Privacy" at the bottom-left to review this policy again, then tap "Withdraw consent and clear record" to delete the stored consent. The App then returns to the unconsented state.</li>
+    <li>Because the App collects and stores no personal information or photos, there is no server-side data to delete. To delete exported images, remove them in your gallery or file manager.</li>
+    <li>To exercise your rights of access, copying, correction or deletion, contact us at the email above.</li>
+  </ul>
+
+  <h2>6. Protection of minors</h2>
+  <p>The App collects no user information and may be used by minors under the guidance of a guardian.</p>
+
+  <h2>7. Policy updates</h2>
+  <p>If this policy changes, we will update this page and the effective date; material changes will be announced in the App.</p>
+
+  <h2>8. Contact and complaints</h2>
+  <p>For questions, comments or complaints, contact us at <a href="mailto:z3h@163.com">z3h@163.com</a>. We will respond within 15 business days.</p>
+</div>
+
+<script>
+  (function () {
+    var LANG_KEY = 'idp.lang';
+    var TEXT = {
+      back: { zh: '返回', en: 'Back' },
+      revoke: { zh: '撤回同意并清除记录', en: 'Withdraw consent and clear record' }
+    };
+
+    // 与主页面共用 idp.lang，进入隐私页时保持同一语言
+    var lang = 'zh';
+    try {
+      if (/^en/i.test(localStorage.getItem(LANG_KEY) || '')) lang = 'en';
+    } catch (e) {}
+
+    var zhBox = document.querySelector('.lang-zh');
+    var enBox = document.querySelector('.lang-en');
+    var switches = [].slice.call(document.querySelectorAll('.langswitch button'));
+    var backEl = null;
+    var revokeEl = null;
+
+    function apply(l) {
+      lang = l;
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      zhBox.hidden = l !== 'zh';
+      enBox.hidden = l !== 'en';
+      switches.forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-lang') === l);
+      });
+      if (backEl) backEl.textContent = TEXT.back[l];
+      if (revokeEl) revokeEl.textContent = TEXT.revoke[l];
+      try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+    }
+
+    switches.forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.getAttribute('data-lang') === 'en' ? 'en' : 'zh');
+      });
+    });
+
+    // 撤回与返回仅在 Capacitor 内置页面（https://localhost）生效，公网部署时自动隐藏
+    var isApp = location.protocol === 'https:' && location.hostname === 'localhost';
+    if (isApp) {
+      if (document.referrer) {
+        backEl = document.createElement('a');
+        backEl.className = 'back';
+        backEl.href = '#';
+        backEl.textContent = TEXT.back[lang];
+        backEl.addEventListener('click', function (e) {
+          e.preventDefault();
+          history.back();
+        });
+        document.body.appendChild(backEl);
+      }
+
+      revokeEl = document.createElement('button');
+      revokeEl.type = 'button';
+      revokeEl.className = 'revoke';
+      revokeEl.textContent = TEXT.revoke[lang];
+      revokeEl.addEventListener('click', function () {
+        try { localStorage.removeItem('idp_priv_ok_v1'); } catch (e) {}
+        location.replace('index.html');
+      });
+      document.body.appendChild(revokeEl);
+    }
+
+    apply(lang);
+  })();
+</script>
 </body>
 </html>
